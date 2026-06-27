@@ -12,7 +12,7 @@ import (
 func Starter(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodGet {
 		if r.URL.Path != "/" {
-			err := pkg.Error(http.StatusNotFound)
+			err := pkg.ErrorMessage(http.StatusNotFound)
 			config.RenderTemplate(w, "error", model.Starter{Error: model.ErrorData{Code: err["code"], Message: err["msg"]}})
 			fmt.Println(http.StatusNotFound, err["msg"])
 			return

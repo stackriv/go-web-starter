@@ -5,8 +5,8 @@ import (
 	"strconv"
 )
 
-// Error returns the good message by code
-func Error(code int) map[string]string {
+// ErrorMessage	 returns the good message by code
+func ErrorMessage(code int) map[string]string {
 	var msg string
 	switch code {
 	case http.StatusBadRequest:
@@ -24,6 +24,7 @@ func Error(code int) map[string]string {
 	case http.StatusUnauthorized:
 		msg = "Unauthorized"
 	}
+
 	return map[string]string{
 		"code": strconv.Itoa(code),
 		"msg":  msg,

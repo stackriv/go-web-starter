@@ -24,7 +24,7 @@ func RenderTemplate(w http.ResponseWriter, tmplName string, tmplData interface{}
 	tmpl, ok := templateCache[tmplName+".page.tmpl"]
 
 	if !ok {
-		err := pkg.Error(http.StatusInternalServerError)
+		err := pkg.ErrorMessage(http.StatusInternalServerError)
 		RenderTemplate(w, "error", model.Starter{Error: model.ErrorData{Code: err["code"], Message: err["msg"]}})
 		return
 	}
@@ -32,13 +32,13 @@ func RenderTemplate(w http.ResponseWriter, tmplName string, tmplData interface{}
 	buffer := new(bytes.Buffer)
 	err := tmpl.Execute(buffer, tmplData)
 	if err != nil {
-		err := pkg.Error(http.StatusInternalServerError)
+		err := pkg.ErrorMessage(http.StatusInternalServerError)
 		RenderTemplate(w, "error", model.Starter{Error: model.ErrorData{Code: err["code"], Message: err["msg"]}})
 		return
 	}
 	_, err = buffer.WriteTo(w)
 	if err != nil {
-		err := pkg.Error(http.StatusInternalServerError)
+		err := pkg.ErrorMessage(http.StatusInternalServerError)
 		RenderTemplate(w, "error", model.Starter{Error: model.ErrorData{Code: err["code"]}})
 		return
 	}

@@ -1,6 +1,8 @@
 package config
 
-import "text/template"
+import (
+	"text/template"
+)
 
 type Config struct {
 	TemplateCache map[string]*template.Template // Cache
